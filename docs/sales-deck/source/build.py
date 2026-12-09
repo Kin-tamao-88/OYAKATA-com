@@ -372,88 +372,74 @@ for i, r in enumerate(cmp_rows):
     text(s, cx[1], yy, cwid[1], 5, r[1], size=8.6, color=G1, ls=1.0)
     text(s, cx[2], yy, cwid[2], 5, r[2], size=8.6, color=G1, ls=1.0)
 
-# =============================================================== P5 data (自社Meta実績 / 実配信クリエイティブ / 塗和は制作事例)
-import sys, glob; sys.path.insert(0, HERE)
-from meta_data import agg
-T = agg()
-yen = lambda v: "¥{:,.0f}".format(v)
-# --- Metaの「結果」に設定されたコンバージョンイベント。未特定のため中立の名称。特定できたらここだけ書き換える
-RESULT_LABEL = "広告経由の成果"
-RESULT_DEF = "Meta広告に設定したコンバージョン"
+# =============================================================== P5 外壁塗装業界の集客モデル(Google検索広告前提の参考試算)
 s = prs.slides.add_slide(BLANK)
-header(s, 5, TOTAL, "集客力を裏付けるデータ")
+header(s, 5, TOTAL, "外壁塗装の集客モデル")
 rect(s, MX, 40.5, 22, 2.2, fill=YEL)
-text(s, MX, 27, 270, 16, "工事業界に特化した、広告運用と反響獲得の設計。", size=22, bold=True, color=BLK, ls=1.0)
+text(s, MX, 27, 270, 16, "外壁塗装業界の集客モデル", size=22, bold=True, color=BLK, ls=1.0)
+text(s, MX, 46.5, 150, 6, "弊社の広告運用経験をもとにした参考試算", size=11, bold=True, color=G1, ls=1.0)
 
-# ---- left: 自社実績 big numbers
-rect(s, MX, 49, 38, 6, fill=BLK)
-text(s, MX, 49, 38, 6, "自社の広告実績", size=9.5, bold=True, color=WHT, align="c", anchor="m", ls=1.0)
-text(s, MX + 41, 50, 100, 5, "親方ドットコムLP／Meta広告／2026/9/4〜11/12（%d日間）" % T["days"], size=8.8, color=G1, ls=1.0)
-text(s, MX, 62, 70, 5, RESULT_LABEL, size=9.5, bold=True, color=BLK)
-text(s, MX - 1, 65, 70, 40, str(T["res"]), size=112, bold=True, color=BLK, font=NUM, ls=0.85)
-text(s, MX + 52, 92, 20, 10, "件", size=26, bold=True, color=BLK, ls=1.0)
-rect(s, MX, 107.5, 66, 2, fill=YEL)
-x2 = 88
-text(s, x2, 62, 60, 5, "成果1件あたりの広告費", size=9.5, bold=True, color=BLK)
-text(s, x2 - 0.5, 68, 60, 24, yen(T["cpa"]), size=60, bold=True, color=BLK, font=NUM, ls=0.9)
-text(s, x2, 91, 60, 5, "広告費", size=9.5, bold=True, color=BLK)
-text(s, x2 - 0.5, 96, 60, 14, yen(T["spend"]), size=32, bold=True, color=BLK, font=NUM, ls=0.9)
+# ---- 前提
+rect(s, MX, 58, 60, 6, fill=BLK)
+text(s, MX, 58, 60, 6, "Google検索広告を前提とした試算", size=9.5, bold=True, color=WHT, align="c", anchor="m", ls=1.0)
 
-# ---- funnel (簡易): 見られた数 / 届いた成果
-fy = 120
-line(s, MX, fy, 165, fy, BLK, 1.2)
-text(s, MX, fy + 2.5, 120, 6, "見られた数と、届いた成果は別の数字", size=11, bold=True, color=BLK, ls=1.0)
-cols4 = [("広告の表示回数", "{:,}".format(T["imp"]), False), ("クリック", "{:,}".format(T["clk"]), False),
-         ("LPの閲覧", "{:,}".format(T["lpv"]), False), (RESULT_LABEL, str(T["res"]), True)]
-cw4 = [41, 33, 33, 40]; xx = MX; cx4 = []
-for w_ in cw4: cx4.append(xx); xx += w_
-for i, (lab, num, strong) in enumerate(cols4):
-    text(s, cx4[i], fy + 13, cw4[i] - 2, 4, lab, size=8.5, bold=True, color=BLK if strong else G2, ls=1.0)
-    text(s, cx4[i], fy + 18, cw4[i] - 1, 13, num, size=29, bold=True, color=BLK if strong else G3, font=NUM, ls=0.9)
-    if strong: rect(s, cx4[i], fy + 33, 8, 1.4, fill=YEL)
-sepx = cx4[3] - 3
-line(s, sepx, fy + 12, sepx, fy + 36, BLK, 1.4)
-text(s, cx4[0], fy + 37, 100, 4, "問い合わせではありません", size=8, color=G2, ls=1.0)
+# ---- hero: 反響獲得件数 / 反響獲得単価
+text(s, MX, 70, 60, 5, "反響獲得件数", size=10.5, bold=True, color=BLK)
+text(s, MX - 1, 73, 70, 40, "25", size=112, bold=True, color=BLK, font=NUM, ls=0.85)
+text(s, MX + 35, 99, 20, 10, "件", size=26, bold=True, color=BLK, ls=1.0)
+rect(s, MX, 115.5, 58, 2, fill=YEL)
+x2 = 84
+text(s, x2, 70, 80, 5, "反響獲得単価", size=10.5, bold=True, color=BLK)
+text(s, x2 - 0.5, 76, 82, 30, "¥16,249", size=70, bold=True, color=BLK, font=NUM, ls=0.9)
+rect(s, x2, 115.5, 70, 2, fill=YEL)
 
-# ---- definitions
-dy = 164
+# ---- 試算の内訳
+line(s, MX, 125, 165, 125, BLK, 1.2)
+text(s, MX, 127.5, 120, 6, "試算の内訳", size=11, bold=True, color=BLK, ls=1.0)
+mets = [("広告費", "¥406,221", ""), ("運用期間", "70", "日間"), ("平均クリック単価", "¥850", ""),
+        ("クリック数", "478", "件"), ("問い合わせ率", "5.23", "%"), ("月間反響目安", "11", "件")]
+cw = 50.3
+for i, (lab, num, unit) in enumerate(mets):
+    cx = MX + (i % 3) * cw; cy = 137 + (i // 3) * 22
+    if i % 3: line(s, cx - 3, cy + 1, cx - 3, cy + 18, LN, 0.5)
+    text(s, cx, cy, cw - 4, 4, lab, size=9, bold=True, color=G2, ls=1.0)
+    runs = [("約", {"size": 13, "bold": True, "color": BLK})] if lab == "月間反響目安" else []
+    runs.append((num, {"font": NUM, "size": 28, "bold": True, "color": BLK}))
+    if unit: runs.append((unit, {"size": 11, "bold": True, "color": BLK}))
+    text(s, cx, cy + 5, cw - 3, 13, [runs], ls=1.0)
+
+# ---- 注記
+dy = 180
 line(s, MX, dy, 165, dy, LN, 0.5)
-defs = [
-    "集計期間：2026/9/4〜11/12（70日間）｜対象：親方ドットコムLPのMeta広告｜出典：営業台帳（日次広告実績）",
-    "成果の定義：%s。表示・クリック・LP閲覧は含まない" % RESULT_DEF,
-    "CPA（成果1件あたりの広告費）＝広告費÷成果。商談・成約は含まない",
-]
-text(s, MX, dy + 2.5, 151, 26, defs, size=8, color=G1, ls=1.35, space=2.5)
+text(s, MX, dy + 2, 151, 14,
+     ["Google検索広告を前提とした試算モデルです。実際の成果は、地域・競合・LPの内容により変わります。",
+      "反響獲得単価＝広告費÷反響獲得件数／問い合わせ率＝反響獲得件数÷クリック数",
+      "月間反響目安＝70日間の反響獲得件数を30日に換算"],
+     size=8, color=G1, ls=1.3, space=1)
 
-# ---- right top: 実配信クリエイティブ
-rx = 178; rw = W - MX - rx
-text(s, rx, 49.5, rw, 5, "実際に配信した広告", size=10.5, bold=True, color=BLK)
-rect(s, rx, 56, 10, 1.4, fill=YEL)
-cr = sorted(glob.glob(os.path.join(A, "ad_creative_*.*")))[:3]
-CH = 44
-if cr:
-    from PIL import Image as _I
-    cxp = rx
-    for f in cr:
-        iw, ih = _I.open(f).size; w_ = CH * iw / ih
-        s.shapes.add_picture(f, Mm(cxp), Mm(60), height=Mm(CH)); cxp += w_ + 3
-else:
-    for i in range(3):
-        sh = rect(s, rx + i * 35, 60, 32, CH, fill=None, line=G3, lw=0.75)
-        sh.line.dash_style = 4
-        text(s, rx + i * 35, 60, 32, CH, ["広告画像", "差し込み位置"], size=8.5, color=G2, align="c", anchor="m", ls=1.4)
-
-# ---- right bottom: 支援先の制作事例(塗和) — 自社実績と区別
-py0 = 112
-rect(s, rx, py0, rw, 82, fill=PAPER)
-rect(s, rx, py0, 3, 82, fill=YEL)
-text(s, rx + 7, py0 + 3, rw - 10, 5, "支援先の制作事例｜塗和（外壁塗装）", size=10, bold=True, color=BLK)
-pw = 56; sw = 22
-pic(s, "towa_pc_fv.jpg", rx + 7, py0 + 11, w=pw)
-pic(s, "towa_sp_fv.jpg", rx + 7 + pw + 3, py0 + 11, w=sw)
-text(s, rx + 7, py0 + 11 + sw * 1688 / 780 + 2, rw - 12, 5, "広告→LP→電話・フォーム相談の集客モデル", size=8.4, bold=True, color=G1, ls=1.0)
-rect(s, rx + 7, py0 + 66, rw - 12, 12.5, fill=YEL)
-text(s, rx + 9.5, py0 + 67.2, rw - 16, 11, ["左の数値は、親方ドットコム自社の広告実績です。", "塗和は制作事例で、塗和の獲得実績ではありません。"], size=8.2, bold=True, color=BLK, ls=1.4)
+# ---- right: 塗和LP PC・SP
+rx = 174; rw = W - MX - rx
+py0 = 49
+rect(s, rx, py0, rw, 145, fill=PAPER)
+rect(s, rx, py0, 3, 145, fill=YEL)
+text(s, rx + 7, py0 + 3.5, rw - 10, 5, "外壁塗装業者向けのLP設計｜塗和", size=10.5, bold=True, color=BLK)
+pw = rw - 13
+pic(s, "towa_pc_fv.jpg", rx + 7, py0 + 12, w=pw)
+phh = pw * 900 / 1440
+text(s, rx + 7, py0 + 12 + phh + 1.5, 60, 4, "PC（1440px）", size=8, color=G2, ls=1.0)
+sy = py0 + 12 + phh + 8
+sw = 25
+pic(s, "towa_sp_fv.jpg", rx + 7, sy, w=sw)
+text(s, rx + 7, sy + sw * 1688 / 780 + 1.5, 40, 4, "SP（390px）", size=8, color=G2, ls=1.0)
+nx = rx + 7 + sw + 6; nw = W - MX - nx - 4
+pts = [("顔と実写で信頼を作る", "職人の似顔絵と施工写真で、不安を下げる。"),
+       ("価格を最初の画面で見せる", "部分補修9,800円〜、見積り0円。"),
+       ("電話・フォームをすぐ押せる", "SPは電話ボタンを下部に常時表示。")]
+for i, (a, b) in enumerate(pts):
+    yi = sy + 2 + i * 17
+    marker(s, nx, yi + 0.3, i + 1, d=4.8)
+    text(s, nx + 6.5, yi, nw - 6.5, 10, a, size=9.2, bold=True, color=BLK, ls=1.2)
+    text(s, nx + 6.5, yi + 5.5, nw - 6.5, 12, b, size=8.6, color=G1, ls=1.3)
 
 # =============================================================== P6 体制
 s = prs.slides.add_slide(BLANK)
