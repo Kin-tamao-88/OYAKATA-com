@@ -1,25 +1,27 @@
 # 営業資料「なぜ集客に強いのか」 引き継ぎメモ
 
-親方ドットコムの営業資料(A4横・6ページ)。**6ページ構成で確定済み**(2026-12-09)。
+親方ドットコムの営業資料(A4横・表紙+本編6ページ=全7ページ)。**7ページ構成で確定済み**(2026-12-09)。
 PPTX(編集用)とPDF(配布用)を `python-pptx` で生成している。
 再開するときは、Claude Codeに「`docs/sales-deck/HANDOFF.md` を読んで資料作成を再開して」と伝える。
 
 ## 成果物
-- `oyakata-sales-deck.pptx` / `oyakata-sales-deck.pdf` / `screenshots/page1〜6.png`(PDFから書き出した確認用画像)
+- `oyakata-sales-deck.pptx` / `oyakata-sales-deck.pdf` / `screenshots/page1〜7.png`(PDFから書き出した確認用画像)
 - 生成元: `source/build.py`(全ページの組版)
 - 一括生成: `source/build_pdf.py`(PPTX → PDF → screenshots)
-- 素材: `source/assets/`(ロゴ、塗和・匠美のLPスクリーンショット切り出し)
-- `source/meta_data.py`: 旧P5(自社Meta広告の実績)用。現在の資料からは使っていない(参照用に残置)
+- 素材: `source/assets/`(ロゴ、塗和・匠美のLPスクリーンショット切り出し、表紙用素材)
+- 表紙素材の生成: `source/make_cover_assets.py`(反転ロゴ `logo_lockup_rev.png`、表紙写真 `cover_fv.jpg`。出力はコミット済みなので通常は再実行不要)
+- `source/meta_data.py`: 旧版P5(自社Meta広告の実績)用。現在の資料からは使っていない(参照用に残置)
 
 ## ページ構成
-1. 仕組み(制作で終わる一般的な流れ vs 6工程+改善ループ)
-2. 反響が出る4つの施策
-3. 制作事例 塗和(PC/SP+工夫6点)
-4. 制作事例 匠美塗装(PC/SP+作り分けの比較表)
-5. 外壁塗装業界の集客モデル(Google検索広告を前提とした参考試算+塗和LPのPC/SP)
-6. 6つの支援機能+自社LPの改善履歴
+1. 表紙(黒背景+黄。「工事会社の集客を、もっと強く。」/ 親方ドットコムの集客支援・制作事例。LPのFV写真を暗くして右に配置。写真が不要なら `build.py` の表紙ブロックから `cover_fv.jpg` の1行を消す)
+2. 仕組み(制作で終わる一般的な流れ vs 6工程+改善ループ)
+3. 反響が出る4つの施策
+4. 制作事例 塗和(PC/SP+工夫6点)
+5. 制作事例 匠美塗装(PC/SP+作り分けの比較表)
+6. 外壁塗装業界の集客モデル(Google検索広告を前提とした参考試算+塗和LPのPC/SP)
+7. 6つの支援機能+自社LPの改善履歴
 
-## P5の内容(確定)
+## P6(外壁塗装業界の集客モデル)の内容(確定)
 - サブタイトル: 弊社の広告運用経験をもとにした参考試算。Google検索広告を前提とした試算モデルと明記
 - 大きく表示: 反響獲得件数 25件 / 反響獲得単価 ¥16,249
 - 内訳: 広告費 ¥406,221 / 運用期間 70日間 / 平均クリック単価 ¥850 / クリック数 478件 / 問い合わせ率 5.23% / 月間反響目安 約11件
@@ -33,7 +35,7 @@ pip install -r docs/sales-deck/source/requirements.txt
 cd docs/sales-deck
 python3 source/build_pdf.py        # Windows: py source\build_pdf.py
 ```
-- PPTX生成 → LibreOfficeでPDF変換 → `screenshots/page1〜6.png` 更新までを一度に行う。固定の一時フォルダには依存しない(実行ごとに自動作成・削除)。
+- PPTX生成 → LibreOfficeでPDF変換 → `screenshots/page1〜7.png` 更新までを一度に行う。固定の一時フォルダには依存しない(実行ごとに自動作成・削除)。
 - 必要: Python 3、`source/requirements.txt` のライブラリ、LibreOffice(`soffice`)。PyMuPDFが無い場合、screenshotsは更新されない。
 - 個別に動かす場合: `python3 source/build.py`(PPTXのみ)。
 
@@ -48,7 +50,7 @@ python3 source/build_pdf.py        # Windows: py source\build_pdf.py
 - 配布用PDFは、フォントが揃ったMacで書き出したものを基準にする。
 
 ## 数値の取り扱いルール(守ること)
-- P5は「弊社の広告運用経験をもとにした参考試算」。実績の保証ではなく、塗和の獲得実績としても見せない。
+- P6は「弊社の広告運用経験をもとにした参考試算」。実績の保証ではなく、塗和の獲得実績としても見せない。
 - 営業台帳の個別リード(社名・氏名)は資料に出さない。
 - 他社(ワークステック)の運用レポートは資料に使わない。
 

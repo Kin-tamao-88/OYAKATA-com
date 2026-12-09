@@ -105,7 +105,18 @@ def header(s, n, total, tag):
                                        (" / %d" % total, {"font": NUM, "size": 9, "color": G2})]], align="r")
 
 
-TOTAL = 6
+TOTAL = 7
+
+# =============================================================== 表紙
+s = prs.slides.add_slide(BLANK)
+rect(s, 0, 0, W, H, fill=BLK)
+pic(s, "cover_fv.jpg", W - 137, 0, w=137, h=H)
+pic(s, "logo_lockup_rev.png", 22, 20, h=13)
+rect(s, 22, 74, 14, 2.4, fill=YEL)
+text(s, 22, 82, 230, 70, ["工事会社の集客を、", [("もっと強く。", {"color": YEL})]],
+     size=56, bold=True, color=WHT, ls=1.12)
+text(s, 22, 168, 200, 8, "親方ドットコムの集客支援・制作事例", size=15, bold=True, color=WHT, ls=1.0)
+
 
 # =============================================================== P1
 s = prs.slides.add_slide(BLANK)
@@ -160,12 +171,12 @@ line(s, cx1, ly, cx1, LB_Y + 30.6, BLK, 1.4, arrow=True)
 rect(s, 118, ly - 3.2, 90, 6.4, fill=WHT)
 text(s, 118, ly - 3.2, 90, 6.4, "改善の結果を、次の分析・設計へ戻す", size=10, bold=True, color=BLK, align="c", anchor="m", ls=1.0)
 text(s, MX, 199, 140, 5, "親方ドットコム｜工事会社の集客力 根拠資料", size=8, color=G2)
-text(s, W - MX - 40, 199, 40, 5, [[("1", {"font": NUM, "size": 11, "bold": True, "color": BLK}),
+text(s, W - MX - 40, 199, 40, 5, [[("2", {"font": NUM, "size": 11, "bold": True, "color": BLK}),
                                    (" / %d" % TOTAL, {"font": NUM, "size": 9, "color": G2})]], align="r")
 
 # =============================================================== P2
 s = prs.slides.add_slide(BLANK)
-header(s, 2, TOTAL, "なぜ反響を獲得できるのか")
+header(s, 3, TOTAL, "なぜ反響を獲得できるのか")
 rect(s, MX, 40.5, 22, 2.2, fill=YEL)
 text(s, MX, 27, 200, 16, "反響が出る理由は、4つの施策がつながっていること。", size=22, bold=True, color=BLK, ls=1.0)
 text(s, MX, 49, 255, 10, "見込み客が「探す→広告を見る→LPを見る→問い合わせる」と進む各地点で、止まる原因を先に潰します。",
@@ -238,7 +249,7 @@ text(s, rx + 100, y + 11, rw - 102, 22,
 
 # =============================================================== P3 塗和
 s = prs.slides.add_slide(BLANK)
-header(s, 3, TOTAL, "制作事例 01")
+header(s, 4, TOTAL, "制作事例 01")
 rect(s, MX, 39.5, 14, 3.4, fill=YEL)
 text(s, MX, 25, 40, 18, "塗和", size=36, bold=True, color=BLK, ls=1.0)
 text(s, 50, 31.5, 120, 7, "埼玉県三郷市｜外壁塗装・屋根工事・雨漏り修理", size=11.5, bold=True, color=G1, ls=1.0)
@@ -307,7 +318,7 @@ text(s, tx, 187, tw, 8, ["計測：電話クリックとフォーム送信を、
 
 # =============================================================== P4 匠美
 s = prs.slides.add_slide(BLANK)
-header(s, 4, TOTAL, "制作事例 02")
+header(s, 5, TOTAL, "制作事例 02")
 rect(s, MX, 39.5, 28, 3.4, fill=YEL)
 text(s, MX, 25, 60, 18, "匠美塗装", size=36, bold=True, color=BLK, ls=1.0)
 text(s, 78, 31.5, 150, 7, "外壁塗装・屋根修理・雨漏り修理｜静岡県西部", size=11.5, bold=True, color=G1, ls=1.0)
@@ -374,7 +385,7 @@ for i, r in enumerate(cmp_rows):
 
 # =============================================================== P5 外壁塗装業界の集客モデル(Google検索広告前提の参考試算)
 s = prs.slides.add_slide(BLANK)
-header(s, 5, TOTAL, "外壁塗装の集客モデル")
+header(s, 6, TOTAL, "外壁塗装の集客モデル")
 rect(s, MX, 40.5, 22, 2.2, fill=YEL)
 text(s, MX, 27, 270, 16, "外壁塗装業界の集客モデル", size=22, bold=True, color=BLK, ls=1.0)
 text(s, MX, 46.5, 150, 6, "弊社の広告運用経験をもとにした参考試算", size=11, bold=True, color=G1, ls=1.0)
@@ -443,7 +454,7 @@ for i, (a, b) in enumerate(pts):
 
 # =============================================================== P6 体制
 s = prs.slides.add_slide(BLANK)
-header(s, 6, TOTAL, "継続的に改善できる体制")
+header(s, 7, TOTAL, "継続的に改善できる体制")
 rect(s, MX, 40.5, 22, 2.2, fill=YEL)
 text(s, MX, 27, 220, 16, "制作して終わりにせず、改善を続ける。", size=22, bold=True, color=BLK, ls=1.0)
 text(s, MX, 49, 150, 12, ["集客の課題は、LP・広告・計測・問い合わせ後のどこかにあります。", "6つの機能を一つのチームで回し、課題に応じて直し続けます。"],
