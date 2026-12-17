@@ -48,7 +48,7 @@ function SingleListing() {
         <ul>
           {COMPANIES.map((c) => (
             <li key={c.slug}>
-              <CompanyCard company={c} eager wide />
+              <CompanyCard company={c} eager />
             </li>
           ))}
         </ul>
@@ -101,7 +101,7 @@ export default function CompanyList({ filter, onFilterChange }: Props) {
         </div>
 
         {results.length > 0 ? (
-          <ul className="grid gap-6 lg:gap-8 lg:grid-cols-2">
+          <ul className="grid gap-6 lg:gap-8">
             {results.map((c, i) => (
               <li key={c.slug}>
                 <CompanyCard company={c} eager={i < 2} />

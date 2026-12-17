@@ -1,3 +1,6 @@
+import torayaFv from "../assets/images/contractors/partners/toraya-fv.webp";
+import totalCleanproFv from "../assets/images/contractors/partners/total-cleanpro-fv.webp";
+
 /* ────────────────────────────────────────────────
  * 親方ドットコム パートナーズ データ定義
  * 掲載企業は COMPANIES 配列に追加するだけで一覧・絞り込みに反映される。
@@ -41,6 +44,10 @@ export const AREA_GROUPS: AreaGroup[] = [
     prefectures: ["東京都", "神奈川県", "埼玉県", "千葉県", "茨城県", "栃木県", "群馬県"],
   },
   {
+    region: "中部",
+    prefectures: ["愛知県"],
+  },
+  {
     region: "関西",
     prefectures: ["大阪府", "兵庫県", "京都府"],
   },
@@ -59,9 +66,15 @@ export type Company = {
   areas: string[];
   /** 対応エリアの表示用テキスト */
   areaLabel: string;
+  /** 「対応工事」の表示を、カテゴリ名の連結ではなく企業の言い方にしたいときだけ指定する */
+  worksLabel?: string;
   /** 企業の特徴を伝える短い紹介文 */
   summary: string;
-  /** 使用許可を確認できた画像だけを設定する。未設定なら、カードは写真なしの文字だけのレイアウトになる */
+  /**
+   * カードのサムネイル。公式サイト(または掲載LP)のFVを、1200×750(16:10)のWebPにして
+   * src/assets/images/contractors/partners/<slug>-fv.webp に置き、import して設定する。
+   * 未設定なら、カードは写真なしの文字だけのレイアウトになる。
+   */
   image?: string;
   imageAlt?: string;
   /**
@@ -102,9 +115,29 @@ export const COMPANIES: Company[] = [
     summary:
       "さいたま市に拠点を置く清掃業者です。住まいのハウスクリーニングやエアコンクリーニングのほか、定期清掃・新築清掃にも対応しています。年中無休で、ご相談を受け付けています。",
     // 写真は、使用許可を確認できてから設定する(現在は写真なしで掲載)。
-    // 遷移先は当社で制作したトータルクリーンプロのLP(/partners/{slug}/ で配信。別Vercelプロジェクトへの転送は vercel.json)。
-    externalUrl: "https://oyakata-com.jp/partners/total-clean-pro",
+    // 遷移先・サムネイルはクライアントの公式サイト。当社制作のLPは /partners/total-clean-pro(vercel.json の rewrite)で別に公開している。
+    image: totalCleanproFv,
+    imageAlt: "トータルクリーンプロの公式サイトのファーストビュー。キッチンの写真と「クリーニングのプロフェッショナルが満足度と付加価値の高い清掃をプロデュース」のコピー",
+    externalUrl: "https://www.tcp-2011.com/",
     schema: { postalCode: "331-0047", region: "埼玉県", locality: "さいたま市西区", streetAddress: "指扇3555-1" },
+    isSample: false,
+  },
+  {
+    // 第2号パートナー。個別ページは作らず、公式サイトへ直接遷移する(既存の独自ドメインを維持)。
+    // 掲載内容は、公式サイト(https://toraya-yasui.com 会社案内・トップ)で確認できた事実のみ。
+    slug: "toraya",
+    name: "塗良屋",
+    location: "愛知県名古屋市北区",
+    categories: ["exterior"],
+    worksLabel: "外壁塗装／屋根塗装／防水工事",
+    areas: ["愛知県"],
+    areaLabel: "愛知県(名古屋市北区・守山区を拠点。その他のエリアもご相談ください)",
+    summary:
+      "名古屋市北区・守山区を拠点とする塗装会社です。外壁塗装・屋根塗装・防水工事に対応し、現地調査から施工、完了確認まで、代表が責任を持って対応しています。",
+    image: torayaFv,
+    imageAlt: "塗良屋の公式サイトのファーストビュー。外壁を塗装する職人と「帰るのが楽しみな家 新築のワクワクをもう一度」のコピー",
+    externalUrl: "https://toraya-yasui.com/",
+    schema: { postalCode: "462-0033", region: "愛知県", locality: "名古屋市北区", streetAddress: "金田町3-16-2" },
     isSample: false,
   },
 ];
