@@ -11,6 +11,8 @@ export const ORGANIZATION_NAME = "アイブレ株式会社";
 export const STATIC_ROUTES: { path: string; lastmod?: string }[] = [
   { path: "/" },
   { path: "/privacy" },
+  // 親方ドットコム パートナーズ掲載企業のLP(別Vercelプロジェクトを vercel.json の rewrite で配信)
+  { path: "/partners/total-clean-pro" },
 ];
 
 /**

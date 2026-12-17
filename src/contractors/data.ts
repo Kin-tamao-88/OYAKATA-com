@@ -103,7 +103,7 @@ export const COMPANIES: Company[] = [
       "さいたま市に拠点を置く清掃業者です。住まいのハウスクリーニングやエアコンクリーニングのほか、定期清掃・新築清掃にも対応しています。年中無休で、ご相談を受け付けています。",
     // 写真は、使用許可を確認できてから設定する(現在は写真なしで掲載)。
     // 遷移先は当社で制作したトータルクリーンプロのLP(/partners/{slug}/ で配信。別Vercelプロジェクトへの転送は vercel.json)。
-    externalUrl: "https://oyakata-com.jp/partners/total-clean-pro/",
+    externalUrl: "https://oyakata-com.jp/partners/total-clean-pro",
     schema: { postalCode: "331-0047", region: "埼玉県", locality: "さいたま市西区", streetAddress: "指扇3555-1" },
     isSample: false,
   },

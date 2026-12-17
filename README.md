@@ -55,3 +55,9 @@ LP本体（`/`・`/privacy`）はCSRのまま。新規SEOページだけ、ビ�
 - 原稿が完成するまでは `noindex: true`（sitemap対象外）のままにする。公開時に `false` へ変更し、`dateModified` を実際の更新日にする
 - 開発中の確認は `npm run dev` で `/seo.html?page=<slug>`
 - `vercel.json` は `/` と `/privacy` 以外を404にする設定。LPに新しいパスを増やす場合は rewrites への追記が必要
+
+## パートナーズ掲載企業のLP(/partners/{企業スラッグ})
+- 掲載企業のLPは `/partners/{企業スラッグ}`(末尾スラッシュなし。本体は `trailingSlash: false` のため、スラッシュ付きは自動で転送される)で統一する。
+- LPは企業ごとに別のVercelプロジェクト・別リポジトリで運用し、本体はコード・ビルドに手を入れず `vercel.json` の rewrite だけで転送する(本体への影響を最小にするため)。
+- 追加手順: ①LP側に `vite.config.ts` の `base: '/partners/{slug}/'`、`vercel.json`(`/partners/{slug}` と `/partners/{slug}/:path+` を自プロジェクトへ rewrite、`/api/*` 用も)、canonical・og:url=`https://oyakata-com.jp/partners/{slug}` を設定 → ②本体 `vercel.json` に rewrite を2行追加(`/partners/{slug}` と `/partners/{slug}/:path*` → `https://{LPのVercelドメイン}/partners/{slug}...`) → ③ `src/seo/site.ts` の `STATIC_ROUTES` にパスを追加(sitemap) → ④ `src/contractors/data.ts` の `externalUrl` を `https://oyakata-com.jp/partners/{slug}` に。
+- 例: `total-clean-pro`(LPリポジトリ `total-cleanpro`、Vercelプロジェクト `total-cleanpro`)。
