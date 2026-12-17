@@ -1,7 +1,9 @@
 {
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/privacy", "destination": "/index.html" }
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/partners/total-clean-pro", "destination": "https://total-cleanpro.vercel.app/partners/total-clean-pro" },
+    { "source": "/partners/total-clean-pro/:path*", "destination": "https://total-cleanpro.vercel.app/partners/total-clean-pro/:path*" }
   ],
   "functions": {
     "api/line/webhook.ts": { "maxDuration": 30 }
