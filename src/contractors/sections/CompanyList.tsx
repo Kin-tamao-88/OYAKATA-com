@@ -34,8 +34,9 @@ function ComingNotice() {
 function PremiumNote() {
   if (!COMPANIES.some((c) => c.isPremium)) return null;
   return (
-    <p className="mt-8 lg:mt-10 text-[#333] text-[15px] lg:text-[16px] font-medium leading-[1.8] [word-break:auto-phrase]">
-      ※「PREMIUM PARTNER」は有料掲載の区分を示すものです。施工品質の認定や保証を示すものではありません。
+    <p className="mt-3 text-[#333] text-[15px] lg:text-[16px] font-medium leading-[1.8] [word-break:auto-phrase]">
+      <span className="block">※プレミアムパートナーは有料掲載プランです。</span>
+      <span className="block">施工品質の認定・保証を示すものではありません。</span>
     </p>
   );
 }
@@ -54,6 +55,7 @@ function SingleListing() {
           <p className="mt-3 text-[#333] text-[16px] lg:text-[18px] font-medium leading-[1.8] text-balance [word-break:auto-phrase]">
             親方ドットコム パートナーズに掲載している企業です。
           </p>
+          <PremiumNote />
         </div>
         <ul>
           {COMPANIES.map((c) => (
@@ -62,7 +64,6 @@ function SingleListing() {
             </li>
           ))}
         </ul>
-        <PremiumNote />
       </div>
     </section>
   );
@@ -90,6 +91,7 @@ export default function CompanyList({ filter, onFilterChange }: Props) {
           <p className="mt-3 text-[#333] text-[16px] lg:text-[18px] font-medium leading-[1.8]">
             地域に根ざした工事会社から、専門性の高い施工会社まで。
           </p>
+          <PremiumNote />
         </div>
 
         {/* 絞り込みバー */}
@@ -136,8 +138,6 @@ export default function CompanyList({ filter, onFilterChange }: Props) {
             </button>
           </div>
         )}
-
-        {results.length > 0 && <PremiumNote />}
       </div>
     </section>
   );

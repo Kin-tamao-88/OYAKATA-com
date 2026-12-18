@@ -25,10 +25,15 @@ export default function CompanyCard({ company, eager = false }: Props) {
   // 狭い幅で折り返すときは、都道府県と市区町村の間で改行する(市名の途中で切らない)
   const locationParts = company.location.match(/^(.+?[都道府県])(.+)$/);
   const hasImage = Boolean(company.image);
+  // プレミアム掲載(有料掲載区分)のカードだけ、ゴールドの外枠+淡いシャンパンゴールドの背景にする。通常掲載は従来どおり。
+  const isPremium = company.isPremium === true;
+  const frame = isPremium ? "bg-[#FDFAF1] border-[2px] border-[#C9A24A]" : "bg-white border border-[#d8d4ca]";
+  const line = isPremium ? "border-[#E6D8AE]" : "border-[#d8d4ca]";
+  const lineSoft = isPremium ? "border-[#EFE4C2]" : "border-[#e8e4da]";
 
   return (
     <article
-      className={`bg-white border border-[#d8d4ca] flex flex-col ${hasImage ? "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:p-8" : ""}`}
+      className={`${frame} flex flex-col ${hasImage ? "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10 lg:p-8" : ""}`}
     >
       {hasImage &&
         (company.externalUrl ? (
@@ -38,19 +43,19 @@ export default function CompanyCard({ company, eager = false }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
-            className="relative block self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]"
+            className={`relative block self-start w-full border-b ${line} lg:border`}
           >
             <Thumbnail company={company} eager={eager} />
           </a>
         ) : (
-          <div className="relative self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]">
+          <div className={`relative self-start w-full border-b ${line} lg:border`}>
             <Thumbnail company={company} eager={eager} />
           </div>
         ))}
 
       <div className={`flex flex-col flex-1 p-5 ${hasImage ? "lg:p-0" : "lg:p-8"}`}>
         <div className="flex items-center justify-between gap-3">
-          <PartnerBadge premium={company.isPremium === true} />
+          <PartnerBadge premium={isPremium} />
           <p className="text-[#1a1a1a] font-bold text-[14px] lg:text-[15px] text-right">
             {locationParts ? (
               <>
@@ -66,12 +71,12 @@ export default function CompanyCard({ company, eager = false }: Props) {
         <h3 className="mt-5 text-[#1a1a1a] font-black leading-[1.35] text-[24px] lg:text-[30px]">{company.name}</h3>
         <p className="mt-3 text-[#333] text-[16px] leading-[1.85] [word-break:auto-phrase]">{company.summary}</p>
 
-        <dl className="mt-5 border-t border-[#d8d4ca] text-[16px]">
-          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4 py-3 border-b border-[#e8e4da]">
+        <dl className={`mt-5 border-t ${line} text-[16px]`}>
+          <div className={`flex flex-col gap-1 sm:flex-row sm:gap-4 py-3 border-b ${lineSoft}`}>
             <dt className="shrink-0 w-[88px] font-bold text-[#1a1a1a]">対応工事</dt>
             <dd className="text-[#333] leading-[1.7] [word-break:auto-phrase]">{works}</dd>
           </div>
-          <div className="flex flex-col gap-1 sm:flex-row sm:gap-4 py-3 border-b border-[#e8e4da]">
+          <div className={`flex flex-col gap-1 sm:flex-row sm:gap-4 py-3 border-b ${lineSoft}`}>
             <dt className="shrink-0 w-[88px] font-bold text-[#1a1a1a]">対応エリア</dt>
             <dd className="text-[#333] leading-[1.7] [word-break:auto-phrase]">{company.areaLabel}</dd>
           </div>
@@ -109,9 +114,9 @@ export default function CompanyCard({ company, eager = false }: Props) {
   );
 }
 
-/** プレミアム掲載(有料掲載区分)のエンブレムの素材サイズ。300×351 の透過WebP(表示は PC 100px / SP 80px) */
-const EMBLEM_WIDTH = 300;
-const EMBLEM_HEIGHT = 351;
+/** プレミアム掲載(有料掲載区分)のエンブレムの素材サイズ。420×456 の透過WebP(表示は PC 140px / SP 110px) */
+const EMBLEM_WIDTH = 420;
+const EMBLEM_HEIGHT = 456;
 
 function Thumbnail({ company, eager }: { company: Company; eager: boolean }) {
   return (
@@ -125,7 +130,7 @@ function Thumbnail({ company, eager }: { company: Company; eager: boolean }) {
           height={EMBLEM_HEIGHT}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          className="absolute top-2 right-2 lg:-top-6 lg:-right-6 w-[80px] lg:w-[100px] h-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+          className="absolute -top-3 -right-3 lg:-top-7 lg:-right-5 w-[110px] lg:w-[140px] h-auto drop-shadow-[0_3px_6px_rgba(90,60,0,0.35)]"
         />
       )}
     </>
