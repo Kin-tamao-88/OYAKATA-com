@@ -89,6 +89,12 @@ export type Company = {
     locality: string;
     streetAddress: string;
   };
+  /**
+   * プレミアム掲載(有料掲載区分)の企業なら true。サムネイル右上にプレミアムパートナーのエンブレムを出す。
+   * 契約状況に応じて切り替える。未設定は false(通常掲載)。
+   * 有料掲載の区分を示すもので、施工品質の認定・保証を表すものではない。
+   */
+  isPremium?: boolean;
   /** 開発用サンプルなら true。本番データに差し替える際は false にする。 */
   isSample: boolean;
 };
@@ -120,6 +126,7 @@ export const COMPANIES: Company[] = [
     imageAlt: "トータルクリーンプロの公式サイトのファーストビュー。キッチンの写真と「クリーニングのプロフェッショナルが満足度と付加価値の高い清掃をプロデュース」のコピー",
     externalUrl: "https://www.tcp-2011.com/",
     schema: { postalCode: "331-0047", region: "埼玉県", locality: "さいたま市西区", streetAddress: "指扇3555-1" },
+    isPremium: true,
     isSample: false,
   },
   {
@@ -138,6 +145,7 @@ export const COMPANIES: Company[] = [
     imageAlt: "塗良屋の公式サイトのファーストビュー。外壁を塗装する職人と「帰るのが楽しみな家 新築のワクワクをもう一度」のコピー",
     externalUrl: "https://toraya-yasui.com/",
     schema: { postalCode: "462-0033", region: "愛知県", locality: "名古屋市北区", streetAddress: "金田町3-16-2" },
+    isPremium: true,
     isSample: false,
   },
 ];

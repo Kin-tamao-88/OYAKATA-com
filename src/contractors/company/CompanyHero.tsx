@@ -52,7 +52,7 @@ function Breadcrumb({ company }: { company: Company }) {
 function HeroText({ company, detail, theme, hasContact }: Props) {
   return (
     <div className="flex flex-col">
-      <PartnerBadge className="self-start" />
+      <PartnerBadge className="self-start" premium={company.isPremium === true} />
 
       <p className="mt-6 flex items-center gap-2 text-[#1a1a1a] font-bold text-[16px]">
         <PinIcon className="w-5 h-5 shrink-0" />

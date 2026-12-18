@@ -30,6 +30,16 @@ function ComingNotice() {
   );
 }
 
+/** プレミアム掲載の企業がいるときだけ出す注記。プレミアムは有料掲載の区分で、品質の認定・保証ではない。 */
+function PremiumNote() {
+  if (!COMPANIES.some((c) => c.isPremium)) return null;
+  return (
+    <p className="mt-8 lg:mt-10 text-[#333] text-[15px] lg:text-[16px] font-medium leading-[1.8] [word-break:auto-phrase]">
+      ※「PREMIUM PARTNER」は有料掲載の区分を示すものです。施工品質の認定や保証を示すものではありません。
+    </p>
+  );
+}
+
 /** 掲載が1社だけの間の表示。絞り込み・件数は出さず、カードを1枚、横長で見せる。 */
 function SingleListing() {
   return (
@@ -52,6 +62,7 @@ function SingleListing() {
             </li>
           ))}
         </ul>
+        <PremiumNote />
       </div>
     </section>
   );
@@ -126,6 +137,7 @@ export default function CompanyList({ filter, onFilterChange }: Props) {
           </div>
         )}
 
+        {results.length > 0 && <PremiumNote />}
       </div>
     </section>
   );

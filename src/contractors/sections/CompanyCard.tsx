@@ -3,6 +3,7 @@ import type { Company } from "../data";
 import { ArrowIcon } from "../icons";
 import { getCompanyDetail } from "../companyDetails";
 import PartnerBadge from "../PartnerBadge";
+import premiumEmblem from "../../assets/images/contractors/premium-partner-badge.webp";
 
 type Props = {
   company: Company;
@@ -37,19 +38,19 @@ export default function CompanyCard({ company, eager = false }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
-            className="block self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]"
+            className="relative block self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]"
           >
             <Thumbnail company={company} eager={eager} />
           </a>
         ) : (
-          <div className="self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]">
+          <div className="relative self-start w-full border-b border-[#d8d4ca] lg:border lg:border-[#d8d4ca]">
             <Thumbnail company={company} eager={eager} />
           </div>
         ))}
 
       <div className={`flex flex-col flex-1 p-5 ${hasImage ? "lg:p-0" : "lg:p-8"}`}>
         <div className="flex items-center justify-between gap-3">
-          <PartnerBadge />
+          <PartnerBadge premium={company.isPremium === true} />
           <p className="text-[#1a1a1a] font-bold text-[14px] lg:text-[15px] text-right">
             {locationParts ? (
               <>
@@ -108,7 +109,30 @@ export default function CompanyCard({ company, eager = false }: Props) {
   );
 }
 
+/** プレミアム掲載(有料掲載区分)のエンブレムの素材サイズ。300×351 の透過WebP(表示は PC 100px / SP 80px) */
+const EMBLEM_WIDTH = 300;
+const EMBLEM_HEIGHT = 351;
+
 function Thumbnail({ company, eager }: { company: Company; eager: boolean }) {
+  return (
+    <>
+      <ThumbnailImage company={company} eager={eager} />
+      {company.isPremium && (
+        <img
+          src={premiumEmblem}
+          alt="プレミアムパートナー(有料掲載)"
+          width={EMBLEM_WIDTH}
+          height={EMBLEM_HEIGHT}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="absolute top-2 right-2 lg:-top-6 lg:-right-6 w-[80px] lg:w-[100px] h-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+        />
+      )}
+    </>
+  );
+}
+
+function ThumbnailImage({ company, eager }: { company: Company; eager: boolean }) {
   return (
     <img
       src={company.image}
